@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NanoSearch - iPhone Database</title>
+    <style>
+        body { 
+            font-family: -apple-system, sans-serif; 
+            background: #1a1a1a; 
+            color: #e0e0e0; 
+            margin: 0; 
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h2 { font-size: 36px; color: #fff; margin-bottom: 30px; }
+
+        input {
+            width: 100%;
+            padding: 15px 25px;
+            background: #242424;
+            border: 1px solid #333;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 18px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #f5a623; box-shadow: 0 0 10px rgba(245,166,35,0.2); }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .phone-card {
+            background: #242424;
+            padding: 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #333;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .phone-card:hover { border-color: #f5a623; transform: translateY(-5px); }
+
+        .phone-card h3 { 
+            margin: 0 0 10px 0; 
+            color: #f5a623; 
+            font-size: 20px;
+        }
+
+        .mini-specs {
+            font-size: 14px;
+            color: #888;
+            list-style: none;
+            padding: 0;
+        }
+
+        .mini-specs li::before {
+            content: "• ";
+            color: #f5a623;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <h2>NanoSearch</h2>
+        <form action="/search">
+            <input type="text" name="q" placeholder="Введите модель (например, 17 Pro Max)..." autocomplete="off">
+        </form>
+    </div>
+
+    <div class="featured-grid">
+        {% for key, phone in phones.items() %}
+        <a href="/search?q={{ key }}" class="phone-card">
+            <h3>{{ phone.name }}</h3>
+            <ul class="mini-specs">
+                <li>{{ phone.specs.get('Процессор', 'A-series') }}</li>
+                <li>{{ phone.specs.get('Экран', 'Retina Display') }}</li>
+            </ul>
+        </a>
+        {% endfor %}
+    </div>
+</body>
+</html>

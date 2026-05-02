@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ result.name }} - Характеристики</title>
+    <style>
+        :root {
+            --accent-color: #f5a623; 
+            --bg-body: #1a1a1a;    
+            --bg-card: #242424;    
+            --text-main: #e0e0e0;
+            --text-secondary: #aaaaaa;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            background: var(--bg-body); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #fff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        .specs-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .specs-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+            font-size: 19px;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 10px;
+        }
+
+        .specs-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Оранжевые точки из твоего референса */
+        .specs-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 24px;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #888;
+            margin-right: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .back-link:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if result %}
+            <h1>{{ result.name }}</h1>
+            
+            <ul class="specs-list">
+                {% for label, value in result.specs.items() %}
+                <li><span class="spec-label">{{ label }}:</span> {{ value }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <h1>Модель не найдена</h1>
+        {% endif %}
+
+        <a href="/" class="back-link">← ВЕРНУТЬСЯ К ПОИСКУ</a>
+    </div>
+</body>
+</html>
